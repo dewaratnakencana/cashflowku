@@ -489,13 +489,13 @@
   }
 
   .total-strip span {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--ink);
   }
 
   .total-strip strong {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--green-dark);
   }
@@ -516,7 +516,7 @@
   }
 
   .chart-head span {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 800;
     text-transform: uppercase;
     color: var(--muted);
@@ -528,7 +528,7 @@
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -541,10 +541,10 @@
 
   .bar-row {
     display: grid;
-    grid-template-columns: 72px 1fr auto;
+    grid-template-columns: 76px 1fr auto;
     align-items: center;
     gap: 7px;
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .bar-label {
@@ -575,13 +575,14 @@
   .bar-val {
     font-weight: 700;
     color: var(--ink);
-    font-size: 10px;
+    font-size: 10.5px;
     white-space: nowrap;
   }
 
+  /* Tabel Riwayat Pas Layar Tanpa Scroll Samping & Teks Diperbesar */
   .table-wrap {
     width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     border: 1px solid var(--line);
     border-radius: 7px;
     background: var(--surface);
@@ -589,6 +590,7 @@
 
   table.history-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     font-size: 11px;
   }
@@ -602,9 +604,14 @@
     font-weight: 800;
     text-transform: uppercase;
     text-align: left;
-    padding: 6px 8px;
+    padding: 6px 4px;
     border-bottom: 1px solid var(--line);
     z-index: 1;
+  }
+
+  table.history-table thead th.center-col,
+  table.history-table tbody td.center-col {
+    text-align: center;
   }
 
   table.history-table thead th.num-col,
@@ -613,62 +620,89 @@
   }
 
   table.history-table tbody td {
-    padding: 7px 8px;
+    padding: 7px 4px;
     border-bottom: 1px solid var(--gray-soft);
-    vertical-align: top;
+    vertical-align: middle;
     color: var(--ink);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   table.history-table tbody tr:last-child td {
     border-bottom: none;
   }
 
-  .cell-main {
-    font-weight: 700;
-    color: var(--ink);
-    font-size: 11.5px;
-  }
-
-  .cell-sub {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-
-  .cell-cat {
-    font-size: 10.5px;
-    color: var(--ink);
-    font-weight: 600;
-    margin-top: 2px;
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    align-items: center;
   }
 
   .pill-tag {
     display: inline-block;
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 9.5px;
+    padding: 1.5px 4px;
+    border-radius: 3px;
+    font-size: 9px;
     font-weight: 700;
     background: var(--gray-soft);
     border: 1px solid var(--line);
     color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .pill-in {
+    background: var(--green-soft);
+    border-color: var(--green-line);
+    color: var(--green-dark);
+  }
+
+  .pill-out {
+    background: var(--red-soft);
+    border-color: #f2b8c2;
+    color: var(--red);
+  }
+
+  .cell-cat {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
     margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .cell-date {
+    font-size: 10px;
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .cell-note {
+    font-size: 11px;
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.25;
   }
 
   .amt-in {
     color: var(--green-dark);
     font-weight: 800;
+    font-size: 11px;
     white-space: nowrap;
   }
 
   .amt-out {
     color: var(--red);
     font-weight: 800;
+    font-size: 11px;
     white-space: nowrap;
   }
 
   .empty-state {
     text-align: center;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
     padding: 14px 8px;
   }
@@ -834,7 +868,7 @@
         </div>
 
         <div class="filter-grid">
-          <select id="f-bulan" onchange="applyFilter()" title="Filter Bulan dan Tahun">
+          <select id="f-bulan" onchange="onBulanChange()" title="Filter Bulan dan Tahun">
             <option value="">Bulan & Tahun</option>
           </select>
           <div class="filter-date-box">
@@ -883,9 +917,10 @@
           <table class="history-table">
             <thead>
               <tr>
-                <th>Detail</th>
-                <th>Info</th>
-                <th class="num-col">Nominal</th>
+                <th style="width:31%;">Info</th>
+                <th class="center-col" style="width:24%;">Tanggal</th>
+                <th style="width:22%;">Ket</th>
+                <th class="num-col" style="width:23%;">Nominal</th>
               </tr>
             </thead>
             <tbody id="history-tbody"></tbody>
@@ -921,6 +956,14 @@
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
     "Juli", "Agustus", "September", "Oktober", "November", "Desember"
   ];
+
+  function getTodayIso() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
 
   function parseToIsoDate(rawVal) {
     if (!rawVal) return "";
@@ -993,6 +1036,14 @@
     }
   }
 
+  function onBulanChange() {
+    if (document.getElementById('f-bulan').value) {
+      document.getElementById('f-tanggal').value = '';
+      updateFilterTanggalDisplay();
+    }
+    applyFilter();
+  }
+
   function populateBulanTahunOptions() {
     const select = document.getElementById('f-bulan');
     const prevVal = select.value;
@@ -1023,12 +1074,12 @@
     }
   }
 
-  const today = new Date();
-  const yyyy = today.getFullYear();
-  const mm = String(today.getMonth() + 1).padStart(2, '0');
-  const dd = String(today.getDate()).padStart(2, '0');
-  document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
+  const todayIso = getTodayIso();
+  document.getElementById('tanggal').value = todayIso;
   updateTanggalDisplay();
+
+  document.getElementById('f-tanggal').value = todayIso;
+  updateFilterTanggalDisplay();
   populateBulanTahunOptions();
 
   renderCategories();
@@ -1058,6 +1109,10 @@
       document.querySelectorAll('.nav-pill')[1].classList.add('active');
       document.getElementById('view-input').classList.add('is-hidden');
       document.getElementById('view-riwayat').classList.remove('is-hidden');
+      const curToday = getTodayIso();
+      document.getElementById('f-bulan').value = '';
+      document.getElementById('f-tanggal').value = curToday;
+      updateFilterTanggalDisplay();
       fetchData();
     }
   }
@@ -1382,7 +1437,7 @@
       .then(res => res.json())
       .then(data => {
         const rows = Array.isArray(data) ? data : (data.rows || []);
-        allData = rows.reverse();
+        allData = rows.slice().sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
         populateBulanTahunOptions();
         if (data.categories && Array.isArray(data.categories)) {
           categories = data.categories;
@@ -1489,7 +1544,7 @@
     tbody.innerHTML = '';
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Tidak ada data yang cocok.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state">Tidak ada data di tanggal/filter ini.</td></tr>';
     } else {
       filtered.forEach(item => {
         total += Number(item.nominal) || 0;
@@ -1497,12 +1552,17 @@
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
-            <div class="cell-main">${item.keterangan} <span class="pill-tag">${item.periode}</span></div>
-            <div class="cell-sub">${formatTanggalIndo(item.tanggal)}</div>
+            <div class="badge-row">
+              <span class="pill-tag ${isMasuk ? 'pill-in' : 'pill-out'}">${item.tipe}</span>
+              <span class="pill-tag">${item.periode}</span>
+            </div>
             <div class="cell-cat">${item.kategori} • ${item.metode}</div>
           </td>
+          <td class="center-col">
+            <div class="cell-date">${formatTanggalIndo(item.tanggal)}</div>
+          </td>
           <td>
-            <span class="pill-tag">${item.tipe}</span>
+            <div class="cell-note">${item.keterangan}</div>
           </td>
           <td class="num-col">
             <div class="${isMasuk ? 'amt-in' : 'amt-out'}">
