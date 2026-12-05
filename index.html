@@ -81,13 +81,14 @@
   }
 
   .brand-tag {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--green-dark);
-    background: var(--green-soft);
-    border: 1px solid var(--green-line);
-    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--red);
+    background: var(--red-soft);
+    border: 1px solid #f2b8c2;
+    padding: 2px 8px;
     border-radius: 5px;
+    white-space: nowrap;
   }
 
   .nav-pills {
@@ -736,7 +737,7 @@
         <span class="brand-dot"></span>
         <h1>Cashflow Ku</h1>
       </div>
-      <span class="brand-tag">Flat Tracker</span>
+      <span class="brand-tag" id="total-pengeluaran-badge" title="Total Semua Pengeluaran">Rp 0</span>
     </div>
 
     <div class="nav-pills">
@@ -1019,6 +1020,19 @@
     return `${namaBln} ${thn}`;
   }
 
+  function updateTotalPengeluaranBadge() {
+    let totalOut = 0;
+    allData.forEach(item => {
+      if (String(item.tipe).toLowerCase() === 'pengeluaran') {
+        totalOut += Number(item.nominal) || 0;
+      }
+    });
+    const badge = document.getElementById('total-pengeluaran-badge');
+    if (badge) {
+      badge.textContent = "Rp " + totalOut.toLocaleString('id-ID');
+    }
+  }
+
   function updateTanggalDisplay() {
     const val = document.getElementById('tanggal').value;
     document.getElementById('tanggal-text').textContent = formatTanggalIndo(val);
@@ -1085,6 +1099,7 @@
   renderCategories();
   renderNotes();
   syncListsFromSheet();
+  preloadTotalPengeluaran();
 
   document.addEventListener('focusin', (e) => {
     if (e.target.id !== 'nominal' && !e.target.closest('#group-nominal') && !e.target.classList.contains('btn-check')) {
@@ -1222,6 +1237,18 @@
           try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
           renderNotes();
         }
+      })
+      .catch(() => {});
+  }
+
+  function preloadTotalPengeluaran() {
+    fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(data => {
+        const rows = Array.isArray(data) ? data : (data.rows || []);
+        allData = rows.slice().sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+        updateTotalPengeluaranBadge();
+        populateBulanTahunOptions();
       })
       .catch(() => {});
   }
@@ -1412,6 +1439,18 @@
     .then(data => {
       if (data.status === 'success') {
         showToast("Tersimpan! (No. " + data.no + ")");
+        allData.push({
+          no: data.no,
+          tanggal: payload.tanggal,
+          tipe: payload.tipe,
+          periode: payload.periode,
+          kategori: payload.kategori,
+          metode: payload.metode,
+          nominal: Number(payload.nominal) || 0,
+          keterangan: payload.keterangan
+        });
+        updateTotalPengeluaranBadge();
+        populateBulanTahunOptions();
         ['tipe', 'periode', 'kategori', 'metode', 'nominal', 'keterangan'].forEach(clearField);
       } else {
         alert("Gagal menyimpan: " + data.message);
@@ -1438,6 +1477,7 @@
       .then(data => {
         const rows = Array.isArray(data) ? data : (data.rows || []);
         allData = rows.slice().sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+        updateTotalPengeluaranBadge();
         populateBulanTahunOptions();
         if (data.categories && Array.isArray(data.categories)) {
           categories = data.categories;
