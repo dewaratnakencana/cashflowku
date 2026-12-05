@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cashflow Ku</title>
+<style>
+  :root {
+    --bg: #eef2f0;
+    --surface: #ffffff;
+    --gray-soft: #f3f5f4;
+    --gray-mid: #e2e6e4;
+    --line: #d4dad7;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --green: #168058;
+    --green-dark: #116646;
+    --green-soft: #e3f2ec;
+    --green-line: #9fd3be;
+    --red: #c92a42;
+    --red-soft: #fdecef;
+    --r-box: 7px;
+    --r-panel: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .app {
+    height: 100dvh;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-area {
+    flex-shrink: 0;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    padding: 0 2px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--green);
+  }
+
+  .brand-title h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .brand-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .nav-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 3px;
+    background: var(--gray-mid);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .nav-pill {
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .nav-pill.active {
+    background: var(--surface);
+    color: var(--green-dark);
+    border-color: var(--line);
+  }
+
+  #view-input {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #view-riwayat {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 10px;
+  }
+
+  .riwayat-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .riwayat-top {
+    flex-shrink: 0;
+  }
+
+  .riwayat-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 4px;
+  }
+
+  .field {
+    margin-bottom: 8px;
+  }
+
+  .field:last-of-type {
+    margin-bottom: 8px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .row-side {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 7px 30px 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+    background: var(--gray-soft);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    outline: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus {
+    background: var(--surface);
+    border-color: var(--green);
+  }
+
+  .date-field {
+    position: relative;
+    width: 100%;
+    height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+    background: var(--gray-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .date-field:focus-within {
+    background: var(--surface);
+    border-color: var(--green);
+  }
+
+  .date-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    pointer-events: none;
+  }
+
+  .date-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .date-field input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-clear {
+    position: absolute;
+    right: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--gray-mid);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .btn-clear.show {
+    display: flex;
+  }
+
+  .side-icon-btn {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: var(--r-box);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .btn-plus {
+    border: 1px solid var(--green-line);
+    background: var(--green-soft);
+    color: var(--green-dark);
+  }
+
+  .btn-minus {
+    border: 1px solid #f2b8c2;
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .btn-check {
+    border: 1px solid var(--green-dark);
+    background: var(--green);
+    color: var(--surface);
+    font-size: 14px;
+  }
+
+  .btn-check:active {
+    background: var(--green-dark);
+  }
+
+  .nom-hint {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-top: 3px;
+    min-height: 12px;
+    display: none;
+  }
+
+  .nom-hint.active {
+    display: block;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .chips.collapsed {
+    display: none;
+  }
+
+  .chip {
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid var(--green-line);
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chip:active {
+    background: var(--green);
+    color: var(--surface);
+    border-color: var(--green);
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 4px;
+    border: 1px solid var(--green-dark);
+    border-radius: var(--r-box);
+    background: var(--green);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-save:active {
+    background: var(--green-dark);
+  }
+
+  .btn-save:disabled {
+    background: #94a3b8;
+    border-color: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  /* Riwayat, Filter & Chart */
+  .filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-chart-toggle {
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--green-line);
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-reset {
+    border: 1px solid var(--line);
+    background: var(--gray-soft);
+    color: var(--ink);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .filter-grid select {
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--gray-soft);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    width: 100%;
+    outline: none;
+  }
+
+  .filter-date-box {
+    position: relative;
+    width: 100%;
+    height: 29px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--gray-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-date-box:focus-within {
+    background: var(--surface);
+    border-color: var(--green);
+  }
+
+  .filter-date-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .filter-date-label.has-val {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .filter-date-box input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    border: none;
+  }
+
+  .total-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--green-soft);
+    border: 1px solid var(--green-line);
+    border-radius: 7px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+  }
+
+  .total-strip span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .total-strip strong {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+
+  .chart-box {
+    border: 1px solid var(--line);
+    background: var(--gray-soft);
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+  }
+
+  .chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .chart-head span {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .chart-mode {
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+  }
+
+  .bar-label {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-track {
+    height: 8px;
+    background: var(--gray-mid);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--green);
+  }
+
+  .bar-fill.out-bar {
+    background: #8c9ba5;
+  }
+
+  .bar-val {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+  }
+
+  table.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  table.history-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--gray-soft);
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    z-index: 1;
+  }
+
+  table.history-table thead th.num-col,
+  table.history-table tbody td.num-col {
+    text-align: right;
+  }
+
+  table.history-table tbody td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--gray-soft);
+    vertical-align: top;
+    color: var(--ink);
+  }
+
+  table.history-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cell-main {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 11.5px;
+  }
+
+  .cell-sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .cell-cat {
+    font-size: 10.5px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .pill-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9.5px;
+    font-weight: 700;
+    background: var(--gray-soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    margin-top: 2px;
+  }
+
+  .amt-in {
+    color: var(--green-dark);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .amt-out {
+    color: var(--red);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .empty-state {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 14px 8px;
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--surface);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-area">
+    <div class="brand-row">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <h1>Cashflow Ku</h1>
+      </div>
+      <span class="brand-tag">Flat Tracker</span>
+    </div>
+
+    <div class="nav-pills">
+      <button type="button" class="nav-pill active" onclick="switchTab('input')">Input Data</button>
+      <button type="button" class="nav-pill" onclick="switchTab('riwayat')">Riwayat & Filter</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: FORM INPUT -->
+  <div id="view-input">
+    <div class="panel">
+      <form id="cashflowForm" onsubmit="submitData(event)">
+
+        <!-- Kolom B: TANGGAL -->
+        <div class="field">
+          <span class="field-label">Tanggal</span>
+          <div class="date-field">
+            <span id="tanggal-text" class="date-text">06 Desember 2026</span>
+            <span class="date-badge">Kalender</span>
+            <input type="date" id="tanggal" onchange="updateTanggalDisplay()" required>
+          </div>
+        </div>
+
+        <!-- Kolom C: TIPE -->
+        <div class="field">
+          <span class="field-label">Tipe</span>
+          <div class="input-box">
+            <input type="text" id="tipe" placeholder="Pilih atau ketik tipe..." oninput="handleManualInput('tipe')" required>
+            <button type="button" class="btn-clear" id="clear-tipe" onclick="clearField('tipe')">✕</button>
+          </div>
+          <div class="chips" id="group-tipe">
+            <button type="button" class="chip" onclick="selectChoice('tipe', 'Pemasukan')">Pemasukan</button>
+            <button type="button" class="chip" onclick="selectChoice('tipe', 'Pengeluaran')">Pengeluaran</button>
+          </div>
+        </div>
+
+        <!-- Kolom D: PERIODE -->
+        <div class="field">
+          <span class="field-label">Periode</span>
+          <div class="input-box">
+            <input type="text" id="periode" placeholder="Pilih atau ketik periode..." oninput="handleManualInput('periode')" required>
+            <button type="button" class="btn-clear" id="clear-periode" onclick="clearField('periode')">✕</button>
+          </div>
+          <div class="chips" id="group-periode">
+            <button type="button" class="chip" onclick="selectChoice('periode', 'Harian')">Harian</button>
+            <button type="button" class="chip" onclick="selectChoice('periode', 'Bulanan')">Bulanan</button>
+          </div>
+        </div>
+
+        <!-- Kolom E: KATEGORI -->
+        <div class="field">
+          <span class="field-label">Kategori</span>
+          <div class="row-side">
+            <div class="input-box">
+              <input type="text" id="kategori" placeholder="Pilih atau ketik kategori..." oninput="handleManualInput('kategori')" required>
+              <button type="button" class="btn-clear" id="clear-kategori" onclick="clearField('kategori')">✕</button>
+            </div>
+            <button type="button" class="side-icon-btn btn-plus" onclick="addCategory()" title="Tambah Kategori">+</button>
+            <button type="button" class="side-icon-btn btn-minus" onclick="deleteCategory()" title="Hapus Kategori">−</button>
+          </div>
+          <div class="chips" id="group-kategori"></div>
+        </div>
+
+        <!-- Kolom F: METODE PEMBAYARAN -->
+        <div class="field">
+          <span class="field-label">Metode Pembayaran</span>
+          <div class="input-box">
+            <input type="text" id="metode" placeholder="Pilih atau ketik metode..." oninput="handleManualInput('metode')" required>
+            <button type="button" class="btn-clear" id="clear-metode" onclick="clearField('metode')">✕</button>
+          </div>
+          <div class="chips" id="group-metode">
+            <button type="button" class="chip" onclick="selectChoice('metode', 'Tunai')">Tunai</button>
+            <button type="button" class="chip" onclick="selectChoice('metode', 'Transfer')">Transfer</button>
+            <button type="button" class="chip" onclick="selectChoice('metode', 'Spaylater')">Spaylater</button>
+          </div>
+        </div>
+
+        <!-- Kolom G: NOMINAL -->
+        <div class="field">
+          <span class="field-label">Nominal (Rp)</span>
+          <div class="row-side">
+            <div class="input-box">
+              <input type="number" id="nominal" placeholder="0" oninput="handleNominalInput()" onblur="hideNominalPreview()" required>
+              <button type="button" class="btn-clear" id="clear-nominal" onclick="clearField('nominal')">✕</button>
+            </div>
+            <button type="button" class="side-icon-btn btn-check" onclick="confirmNominal()" title="Selesai Jumlahkan">✓</button>
+          </div>
+          <div id="nominal-preview" class="nom-hint"></div>
+          <div class="chips" id="group-nominal">
+            <button type="button" class="chip" onmousedown="addNominal(500)">500</button>
+            <button type="button" class="chip" onmousedown="addNominal(1000)">1.000</button>
+            <button type="button" class="chip" onmousedown="addNominal(2000)">2.000</button>
+            <button type="button" class="chip" onmousedown="addNominal(5000)">5.000</button>
+            <button type="button" class="chip" onmousedown="addNominal(10000)">10.000</button>
+            <button type="button" class="chip" onmousedown="addNominal(50000)">50.000</button>
+            <button type="button" class="chip" onmousedown="addNominal(100000)">100.000</button>
+          </div>
+        </div>
+
+        <!-- Kolom H: KETERANGAN -->
+        <div class="field">
+          <span class="field-label">Keterangan</span>
+          <div class="row-side">
+            <div class="input-box">
+              <input type="text" id="keterangan" placeholder="Pilih atau ketik keterangan..." oninput="handleManualInput('keterangan')" required>
+              <button type="button" class="btn-clear" id="clear-keterangan" onclick="clearField('keterangan')">✕</button>
+            </div>
+            <button type="button" class="side-icon-btn btn-plus" onclick="addNote()" title="Tambah Keterangan">+</button>
+            <button type="button" class="side-icon-btn btn-minus" onclick="deleteNote()" title="Hapus Keterangan">−</button>
+          </div>
+          <div class="chips" id="group-keterangan"></div>
+        </div>
+
+        <button type="submit" class="btn-save" id="btnSubmit">Simpan ke Spreadsheet</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TAB 2: RIWAYAT, FILTER & CHART -->
+  <div id="view-riwayat" class="is-hidden">
+    <div class="panel riwayat-panel">
+      <div class="riwayat-top">
+        <div class="filter-toolbar">
+          <span class="field-label" style="margin:0;">Filter & Rekap</span>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-chart-toggle" id="btnToggleChart" onclick="toggleChart()">Buka Chart</button>
+            <button type="button" class="btn-reset" onclick="resetFilter()">Reset</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <select id="f-bulan" onchange="applyFilter()" title="Filter Bulan dan Tahun">
+            <option value="">Bulan & Tahun</option>
+          </select>
+          <div class="filter-date-box">
+            <span id="f-tanggal-text" class="filter-date-label">Tanggal</span>
+            <input type="date" id="f-tanggal" onchange="updateFilterTanggalDisplay(); applyFilter();" title="Filter Tanggal">
+          </div>
+          <select id="f-tipe" onchange="applyFilter()">
+            <option value="">Semua Tipe</option>
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+          <select id="f-periode" onchange="applyFilter()">
+            <option value="">Semua Periode</option>
+            <option value="Harian">Harian</option>
+            <option value="Bulanan">Bulanan</option>
+          </select>
+          <select id="f-kategori" onchange="applyFilter()">
+            <option value="">Semua Kategori</option>
+          </select>
+          <select id="f-metode" onchange="applyFilter()">
+            <option value="">Semua Metode</option>
+            <option value="Tunai">Tunai</option>
+            <option value="Transfer">Transfer</option>
+            <option value="Spaylater">Spaylater</option>
+          </select>
+        </div>
+
+        <div class="total-strip">
+          <span>Total Nominal Terfilter</span>
+          <strong id="total-filtered">Rp 0</strong>
+        </div>
+
+        <!-- Chart Bisa Buka / Tutup -->
+        <div id="chart-panel" class="chart-box is-hidden">
+          <div class="chart-head">
+            <span id="chart-title">Chart per Kategori</span>
+            <button type="button" class="chart-mode" id="btnChartMode" onclick="cycleChartMode()">Mode: Kategori</button>
+          </div>
+          <div id="chart-bars" class="chart-bars"></div>
+        </div>
+      </div>
+
+      <div class="riwayat-body">
+        <div id="loading-text" class="empty-state">Memuat data dari Spreadsheet...</div>
+        <div class="table-wrap is-hidden" id="table-container">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Detail</th>
+                <th>Info</th>
+                <th class="num-col">Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2ptybsCMAwD8YBnd3P56zerpUNfRe0tVkACb0oDYWwkEIsvjJYsUaPNqSLLSc5kvzHw/exec";
+
+  let allData = [];
+  let currentFiltered = [];
+  let isChartOpen = false;
+  let chartModeIndex = 0;
+  const chartModes = [
+    { key: "kategori", label: "Kategori", title: "Chart per Kategori" },
+    { key: "tipe", label: "Tipe", title: "Chart per Tipe" },
+    { key: "metode", label: "Metode", title: "Chart per Metode Bayar" }
+  ];
+
+  const defaultCategories = ["Makanan", "Minuman"];
+  const defaultNotes = ["Tidak Ada"];
+
+  let categories = JSON.parse(localStorage.getItem('cf_categories')) || defaultCategories;
+  let notes = JSON.parse(localStorage.getItem('cf_notes')) || defaultNotes;
+
+  const bulanIndoList = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+
+  function parseToIsoDate(rawVal) {
+    if (!rawVal) return "";
+    const str = String(rawVal).trim();
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+      return str;
+    }
+
+    const bulanMap = {
+      januari: "01", februari: "02", maret: "03", april: "04",
+      mei: "05", juni: "06", juli: "07", agustus: "08",
+      september: "09", oktober: "10", november: "11", desember: "12",
+      jan: "01", feb: "02", mar: "03", apr: "04",
+      jun: "06", jul: "07", agu: "08", aug: "08",
+      sep: "09", oct: "10", okt: "10", nov: "11", dec: "12", des: "12"
+    };
+
+    const indoMatch = str.match(/^(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})$/);
+    if (indoMatch) {
+      const hr = String(parseInt(indoMatch[1], 10)).padStart(2, "0");
+      const bln = bulanMap[indoMatch[2].toLowerCase()] || "01";
+      const thn = indoMatch[3];
+      return `${thn}-${bln}-${hr}`;
+    }
+
+    const engMatch = str.match(/^[a-zA-Z]{3}\s+([a-zA-Z]{3})\s+(\d{1,2})\s+(\d{4})/);
+    if (engMatch) {
+      const bln = bulanMap[engMatch[1].toLowerCase()] || "01";
+      const hr = String(parseInt(engMatch[2], 10)).padStart(2, "0");
+      const thn = engMatch[3];
+      return `${thn}-${bln}-${hr}`;
+    }
+
+    return str;
+  }
+
+  function formatTanggalIndo(rawVal) {
+    const iso = parseToIsoDate(rawVal);
+    if (!iso) return "";
+    const parts = iso.split("-");
+    if (parts.length !== 3) return String(rawVal);
+    const thn = parts[0];
+    const bln = bulanIndoList[parseInt(parts[1], 10) - 1] || parts[1];
+    const tgl = String(parseInt(parts[2], 10)).padStart(2, "0");
+    return `${tgl} ${bln} ${thn}`;
+  }
+
+  function formatBulanTahunIndo(ym) {
+    if (!ym || !ym.includes("-")) return "Bulan & Tahun";
+    const [thn, bln] = ym.split("-");
+    const namaBln = bulanIndoList[parseInt(bln, 10) - 1] || bln;
+    return `${namaBln} ${thn}`;
+  }
+
+  function updateTanggalDisplay() {
+    const val = document.getElementById('tanggal').value;
+    document.getElementById('tanggal-text').textContent = formatTanggalIndo(val);
+  }
+
+  function updateFilterTanggalDisplay() {
+    const val = document.getElementById('f-tanggal').value;
+    const lbl = document.getElementById('f-tanggal-text');
+    if (val) {
+      lbl.textContent = formatTanggalIndo(val);
+      lbl.classList.add('has-val');
+    } else {
+      lbl.textContent = "Tanggal";
+      lbl.classList.remove('has-val');
+    }
+  }
+
+  function populateBulanTahunOptions() {
+    const select = document.getElementById('f-bulan');
+    const prevVal = select.value;
+    const ymSet = new Set();
+
+    const now = new Date();
+    const curYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    ymSet.add(curYm);
+
+    allData.forEach(item => {
+      const iso = parseToIsoDate(item.tanggal);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        ymSet.add(iso.slice(0, 7));
+      }
+    });
+
+    const sortedYm = Array.from(ymSet).sort().reverse();
+    select.innerHTML = '<option value="">Bulan & Tahun</option>';
+    sortedYm.forEach(ym => {
+      const opt = document.createElement('option');
+      opt.value = ym;
+      opt.textContent = formatBulanTahunIndo(ym);
+      select.appendChild(opt);
+    });
+
+    if (prevVal && Array.from(select.options).some(o => o.value === prevVal)) {
+      select.value = prevVal;
+    }
+  }
+
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
+  updateTanggalDisplay();
+  populateBulanTahunOptions();
+
+  renderCategories();
+  renderNotes();
+  syncListsFromSheet();
+
+  document.addEventListener('focusin', (e) => {
+    if (e.target.id !== 'nominal' && !e.target.closest('#group-nominal') && !e.target.classList.contains('btn-check')) {
+      hideNominalPreview();
+    }
+  });
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+    if (tab === 'input') {
+      document.querySelectorAll('.nav-pill')[0].classList.add('active');
+      document.getElementById('view-input').classList.remove('is-hidden');
+      document.getElementById('view-riwayat').classList.add('is-hidden');
+    } else {
+      document.querySelectorAll('.nav-pill')[1].classList.add('active');
+      document.getElementById('view-input').classList.add('is-hidden');
+      document.getElementById('view-riwayat').classList.remove('is-hidden');
+      fetchData();
+    }
+  }
+
+  function selectChoice(fieldId, value) {
+    const input = document.getElementById(fieldId);
+    input.value = value;
+    document.getElementById('clear-' + fieldId).classList.add('show');
+
+    const group = document.getElementById('group-' + fieldId);
+    if (group) group.classList.add('collapsed');
+  }
+
+  function addNominal(amount) {
+    const input = document.getElementById('nominal');
+    const current = Number(input.value) || 0;
+    const total = current + amount;
+    input.value = total;
+    document.getElementById('clear-nominal').classList.add('show');
+
+    const preview = document.getElementById('nominal-preview');
+    preview.textContent = "Total Sementara: Rp " + total.toLocaleString('id-ID') + " (klik ✓ jika selesai)";
+    preview.classList.add('active');
+  }
+
+  function confirmNominal() {
+    const input = document.getElementById('nominal');
+    const total = Number(input.value) || 0;
+    if (total <= 0) {
+      showToast("Pilih atau ketik nominal dulu");
+      return;
+    }
+
+    input.value = total;
+    document.getElementById('clear-nominal').classList.add('show');
+
+    const preview = document.getElementById('nominal-preview');
+    preview.textContent = "Hasil Penjumlahan: Rp " + total.toLocaleString('id-ID');
+    preview.classList.add('active');
+
+    const group = document.getElementById('group-nominal');
+    if (group) group.classList.add('collapsed');
+  }
+
+  function handleNominalInput() {
+    const val = document.getElementById('nominal').value;
+    const clearBtn = document.getElementById('clear-nominal');
+    const preview = document.getElementById('nominal-preview');
+
+    if (val) {
+      clearBtn.classList.add('show');
+      preview.textContent = "Nominal: Rp " + Number(val).toLocaleString('id-ID');
+      preview.classList.add('active');
+    } else {
+      clearField('nominal');
+    }
+  }
+
+  function hideNominalPreview() {
+    const preview = document.getElementById('nominal-preview');
+    preview.classList.remove('active');
+    preview.textContent = '';
+  }
+
+  function handleManualInput(fieldId) {
+    const val = document.getElementById(fieldId).value;
+    const clearBtn = document.getElementById('clear-' + fieldId);
+    if (val.length > 0) {
+      clearBtn.classList.add('show');
+    } else {
+      clearField(fieldId);
+    }
+  }
+
+  function clearField(fieldId) {
+    const input = document.getElementById(fieldId);
+    input.value = '';
+    document.getElementById('clear-' + fieldId).classList.remove('show');
+
+    if (fieldId === 'nominal') {
+      hideNominalPreview();
+    }
+
+    const group = document.getElementById('group-' + fieldId);
+    if (group) {
+      group.classList.remove('collapsed');
+    }
+  }
+
+  function syncListsFromSheet() {
+    fetch(SCRIPT_URL + "?action=categories")
+      .then(res => res.json())
+      .then(list => {
+        if (Array.isArray(list) && list.length > 0) {
+          categories = list;
+          try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+          renderCategories();
+        }
+      })
+      .catch(() => {});
+
+    fetch(SCRIPT_URL + "?action=notes")
+      .then(res => res.json())
+      .then(list => {
+        if (Array.isArray(list) && list.length > 0) {
+          notes = list;
+          try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+          renderNotes();
+        }
+      })
+      .catch(() => {});
+  }
+
+  function renderCategories() {
+    const group = document.getElementById('group-kategori');
+    const filterSelect = document.getElementById('f-kategori');
+    group.innerHTML = '';
+    filterSelect.innerHTML = '<option value="">Semua Kategori</option>';
+
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = cat;
+      btn.onclick = function() { selectChoice('kategori', cat); };
+      group.appendChild(btn);
+
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      filterSelect.appendChild(opt);
+    });
+  }
+
+  function addCategory() {
+    const newCat = prompt("Masukkan nama kategori baru:");
+    if (newCat && newCat.trim() !== "") {
+      const clean = newCat.trim();
+      if (!categories.some(c => c.toLowerCase() === clean.toLowerCase())) {
+        categories.push(clean);
+        try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+        renderCategories();
+        clearField('kategori');
+        showToast("Menyimpan kategori...");
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'addCategory', name: clean })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.categories) {
+            categories = data.categories;
+            try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+            renderCategories();
+          }
+          showToast("Kategori tersimpan");
+        })
+        .catch(() => showToast("Tersimpan lokal"));
+      } else {
+        showToast("Kategori sudah ada");
+      }
+    }
+  }
+
+  function deleteCategory() {
+    const target = prompt("Ketik nama kategori yang ingin dihapus:\n(" + categories.join(", ") + ")");
+    if (target && target.trim() !== "") {
+      const clean = target.trim();
+      const idx = categories.findIndex(c => c.toLowerCase() === clean.toLowerCase());
+      if (idx !== -1) {
+        categories.splice(idx, 1);
+        try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+        renderCategories();
+        clearField('kategori');
+        showToast("Menghapus kategori...");
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'deleteCategory', name: clean })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.categories) {
+            categories = data.categories;
+            try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+            renderCategories();
+          }
+          showToast("Kategori dihapus");
+        })
+        .catch(() => showToast("Dihapus lokal"));
+      } else {
+        showToast("Kategori tidak ditemukan");
+      }
+    }
+  }
+
+  function renderNotes() {
+    const group = document.getElementById('group-keterangan');
+    group.innerHTML = '';
+
+    notes.forEach(note => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = note;
+      btn.onclick = function() { selectChoice('keterangan', note); };
+      group.appendChild(btn);
+    });
+  }
+
+  function addNote() {
+    const newNote = prompt("Masukkan keterangan baru:");
+    if (newNote && newNote.trim() !== "") {
+      const clean = newNote.trim();
+      if (!notes.some(n => n.toLowerCase() === clean.toLowerCase())) {
+        notes.push(clean);
+        try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+        renderNotes();
+        clearField('keterangan');
+        showToast("Menyimpan keterangan...");
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'addNote', name: clean })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.notes) {
+            notes = data.notes;
+            try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+            renderNotes();
+          }
+          showToast("Keterangan tersimpan");
+        })
+        .catch(() => showToast("Tersimpan lokal"));
+      } else {
+        showToast("Keterangan sudah ada");
+      }
+    }
+  }
+
+  function deleteNote() {
+    const target = prompt("Ketik nama keterangan yang ingin dihapus:\n(" + notes.join(", ") + ")");
+    if (target && target.trim() !== "") {
+      const clean = target.trim();
+      const idx = notes.findIndex(n => n.toLowerCase() === clean.toLowerCase());
+      if (idx !== -1) {
+        notes.splice(idx, 1);
+        try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+        renderNotes();
+        clearField('keterangan');
+        showToast("Menghapus keterangan...");
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'deleteNote', name: clean })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.notes) {
+            notes = data.notes;
+            try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+            renderNotes();
+          }
+          showToast("Keterangan dihapus");
+        })
+        .catch(() => showToast("Dihapus lokal"));
+      } else {
+        showToast("Keterangan tidak ditemukan");
+      }
+    }
+  }
+
+  function submitData(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.textContent = "Menyimpan...";
+
+    const payload = {
+      tanggal: document.getElementById('tanggal').value,
+      tipe: document.getElementById('tipe').value.trim(),
+      periode: document.getElementById('periode').value.trim(),
+      kategori: document.getElementById('kategori').value.trim(),
+      metode: document.getElementById('metode').value.trim(),
+      nominal: document.getElementById('nominal').value,
+      keterangan: document.getElementById('keterangan').value.trim()
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === 'success') {
+        showToast("Tersimpan! (No. " + data.no + ")");
+        ['tipe', 'periode', 'kategori', 'metode', 'nominal', 'keterangan'].forEach(clearField);
+      } else {
+        alert("Gagal menyimpan: " + data.message);
+      }
+    })
+    .catch(err => {
+      alert("Terjadi kesalahan koneksi: " + err);
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = "Simpan ke Spreadsheet";
+    });
+  }
+
+  function fetchData() {
+    const loader = document.getElementById('loading-text');
+    const tableWrap = document.getElementById('table-container');
+    loader.classList.remove('is-hidden');
+    tableWrap.classList.add('is-hidden');
+    loader.textContent = "Memuat data dari Spreadsheet...";
+
+    fetch(SCRIPT_URL)
+      .then(res => res.json())
+      .then(data => {
+        const rows = Array.isArray(data) ? data : (data.rows || []);
+        allData = rows.reverse();
+        populateBulanTahunOptions();
+        if (data.categories && Array.isArray(data.categories)) {
+          categories = data.categories;
+          try { localStorage.setItem('cf_categories', JSON.stringify(categories)); } catch (e) {}
+          renderCategories();
+        }
+        if (data.notes && Array.isArray(data.notes)) {
+          notes = data.notes;
+          try { localStorage.setItem('cf_notes', JSON.stringify(notes)); } catch (e) {}
+          renderNotes();
+        }
+        loader.classList.add('is-hidden');
+        tableWrap.classList.remove('is-hidden');
+        applyFilter();
+      })
+      .catch(() => {
+        loader.textContent = "Gagal memuat data.";
+      });
+  }
+
+  function toggleChart() {
+    isChartOpen = !isChartOpen;
+    const panel = document.getElementById('chart-panel');
+    const btn = document.getElementById('btnToggleChart');
+    if (isChartOpen) {
+      panel.classList.remove('is-hidden');
+      btn.textContent = "Tutup Chart";
+      renderChart(currentFiltered);
+    } else {
+      panel.classList.add('is-hidden');
+      btn.textContent = "Buka Chart";
+    }
+  }
+
+  function cycleChartMode() {
+    chartModeIndex = (chartModeIndex + 1) % chartModes.length;
+    const mode = chartModes[chartModeIndex];
+    document.getElementById('chart-title').textContent = mode.title;
+    document.getElementById('btnChartMode').textContent = "Mode: " + mode.label;
+    renderChart(currentFiltered);
+  }
+
+  function renderChart(rows) {
+    if (!isChartOpen) return;
+    const container = document.getElementById('chart-bars');
+    const modeKey = chartModes[chartModeIndex].key;
+    container.innerHTML = '';
+
+    if (!rows || rows.length === 0) {
+      container.innerHTML = '<div class="empty-state" style="padding:6px;">Tidak ada data untuk chart.</div>';
+      return;
+    }
+
+    const grouped = {};
+    rows.forEach(item => {
+      const label = String(item[modeKey] || 'Lainnya').trim() || 'Lainnya';
+      const val = Number(item.nominal) || 0;
+      if (!grouped[label]) grouped[label] = { total: 0, isOut: String(item.tipe).toLowerCase() === 'pengeluaran' };
+      grouped[label].total += val;
+    });
+
+    const entries = Object.entries(grouped).sort((a, b) => b[1].total - a[1].total);
+    const maxVal = Math.max(...entries.map(e => e[1].total), 1);
+
+    entries.forEach(([label, info]) => {
+      const pct = Math.max(4, Math.round((info.total / maxVal) * 100));
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = `
+        <div class="bar-label">${label}</div>
+        <div class="bar-track">
+          <div class="bar-fill ${info.isOut && modeKey !== 'tipe' ? 'out-bar' : ''}" style="width:${pct}%"></div>
+        </div>
+        <div class="bar-val">Rp ${info.total.toLocaleString('id-ID')}</div>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function applyFilter() {
+    const fBulan = document.getElementById('f-bulan').value;
+    const fTgl = document.getElementById('f-tanggal').value;
+    const fTipe = document.getElementById('f-tipe').value;
+    const fPeriode = document.getElementById('f-periode').value;
+    const fKategori = document.getElementById('f-kategori').value;
+    const fMetode = document.getElementById('f-metode').value;
+
+    const filtered = allData.filter(item => {
+      const isoTgl = parseToIsoDate(item.tanggal);
+      const matchBulan = !fBulan || isoTgl.startsWith(fBulan);
+      const matchTgl = !fTgl || isoTgl === fTgl;
+      const matchTipe = !fTipe || String(item.tipe).toLowerCase() === fTipe.toLowerCase();
+      const matchPeriode = !fPeriode || String(item.periode).toLowerCase() === fPeriode.toLowerCase();
+      const matchKategori = !fKategori || String(item.kategori).toLowerCase() === fKategori.toLowerCase();
+      const matchMetode = !fMetode || String(item.metode).toLowerCase() === fMetode.toLowerCase();
+
+      return matchBulan && matchTgl && matchTipe && matchPeriode && matchKategori && matchMetode;
+    });
+
+    currentFiltered = filtered;
+
+    let total = 0;
+    const tbody = document.getElementById('history-tbody');
+    tbody.innerHTML = '';
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" class="empty-state">Tidak ada data yang cocok.</td></tr>';
+    } else {
+      filtered.forEach(item => {
+        total += Number(item.nominal) || 0;
+        const isMasuk = String(item.tipe).toLowerCase() === 'pemasukan';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="cell-main">${item.keterangan} <span class="pill-tag">${item.periode}</span></div>
+            <div class="cell-sub">${formatTanggalIndo(item.tanggal)}</div>
+            <div class="cell-cat">${item.kategori} • ${item.metode}</div>
+          </td>
+          <td>
+            <span class="pill-tag">${item.tipe}</span>
+          </td>
+          <td class="num-col">
+            <div class="${isMasuk ? 'amt-in' : 'amt-out'}">
+              ${isMasuk ? '+' : '-'} Rp ${Number(item.nominal).toLocaleString('id-ID')}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('total-filtered').textContent = "Rp " + total.toLocaleString('id-ID');
+    renderChart(filtered);
+  }
+
+  function resetFilter() {
+    document.getElementById('f-bulan').value = '';
+    document.getElementById('f-tanggal').value = '';
+    updateFilterTanggalDisplay();
+    document.getElementById('f-tipe').value = '';
+    document.getElementById('f-periode').value = '';
+    document.getElementById('f-kategori').value = '';
+    document.getElementById('f-metode').value = '';
+    applyFilter();
+  }
+</script>
+
+</body>
+</html>
