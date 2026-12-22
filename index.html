@@ -334,6 +334,7 @@
     flex-wrap: wrap;
     gap: 4px;
     margin-top: 5px;
+    width: 100%;
   }
 
   .chips.collapsed {
@@ -341,7 +342,9 @@
   }
 
   .chip {
-    padding: 4px 8px;
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 5px 7px;
     border-radius: 5px;
     border: 1px solid var(--green-line);
     background: var(--green-soft);
@@ -349,6 +352,7 @@
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
 
   .chip:active {
@@ -580,7 +584,6 @@
     white-space: nowrap;
   }
 
-  /* Tabel Riwayat Pas Layar Tanpa Scroll Samping & Teks Diperbesar */
   .table-wrap {
     width: 100%;
     overflow-x: hidden;
@@ -1088,6 +1091,12 @@
     }
   }
 
+  function applyDefaultFormSelections() {
+    selectChoice('tipe', 'Pengeluaran');
+    selectChoice('periode', 'Harian');
+    selectChoice('metode', 'Tunai');
+  }
+
   const todayIso = getTodayIso();
   document.getElementById('tanggal').value = todayIso;
   updateTanggalDisplay();
@@ -1098,6 +1107,7 @@
 
   renderCategories();
   renderNotes();
+  applyDefaultFormSelections();
   syncListsFromSheet();
   preloadTotalPengeluaran();
 
@@ -1451,7 +1461,8 @@
         });
         updateTotalPengeluaranBadge();
         populateBulanTahunOptions();
-        ['tipe', 'periode', 'kategori', 'metode', 'nominal', 'keterangan'].forEach(clearField);
+        ['kategori', 'nominal', 'keterangan'].forEach(clearField);
+        applyDefaultFormSelections();
       } else {
         alert("Gagal menyimpan: " + data.message);
       }
